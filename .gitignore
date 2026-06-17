@@ -1,0 +1,13 @@
+output/
+tmp/
+.cache/
+.pandoc-mermaid-cache/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz

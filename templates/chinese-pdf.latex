@@ -1,0 +1,289 @@
+$document-metadata.latex()$
+$passoptions.latex()$
+\documentclass[
+$for(babel-otherlangs)$
+  $babel-otherlangs$,
+$endfor$
+$if(babel-lang)$
+  $babel-lang$,
+$endif$
+$if(fontsize)$
+  $fontsize$,
+$endif$
+$if(papersize)$
+  $papersize$paper,
+$endif$
+$for(classoption)$
+  $classoption$$sep$,
+$endfor$
+]{$if(documentclass)$$documentclass$$else$ctexart$endif$}
+
+\usepackage{xcolor}
+\definecolor{TemplateBlue}{HTML}{1F4E79}
+\definecolor{TemplateAccent}{HTML}{8A3FFC}
+\definecolor{TemplateGreen}{HTML}{2E7D32}
+\definecolor{TemplateGray}{HTML}{F5F7FA}
+\definecolor{TemplateBorder}{HTML}{D0D7DE}
+\definecolor{TemplateText}{HTML}{1F2328}
+\definecolor{CodeBackground}{HTML}{$if(code-block-background)$$code-block-background$$else$F6F8FA$endif$}
+\definecolor{CodeBorder}{HTML}{$if(code-block-border)$$code-block-border$$else$D0D7DE$endif$}
+
+$if(geometry)$
+\usepackage[$for(geometry)$$geometry$$sep$,$endfor$]{geometry}
+$else$
+\usepackage[top=25mm,bottom=25mm,left=28mm,right=28mm]{geometry}
+$endif$
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usepackage{longtable,booktabs,array,multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{bookmark}
+\usepackage{fvextra}
+\usepackage{upquote}
+
+$if(mainfont)$
+\IfFontExistsTF{$mainfont$}{\setmainfont{$mainfont$}}{\PackageWarning{chinese-pdf}{Main font "$mainfont$" was not found. Using LaTeX default}}
+$endif$
+$if(sansfont)$
+\IfFontExistsTF{$sansfont$}{\setsansfont{$sansfont$}}{\PackageWarning{chinese-pdf}{Sans font "$sansfont$" was not found. Using LaTeX default}}
+$endif$
+$if(monofont)$
+\IfFontExistsTF{$monofont$}{\setmonofont{$monofont$}[Scale=MatchLowercase]}{\PackageWarning{chinese-pdf}{Mono font "$monofont$" was not found. Using LaTeX default}}
+$endif$
+$if(mathfont)$
+\IfFontExistsTF{$mathfont$}{\setmathfont{$mathfont$}}{\PackageWarning{chinese-pdf}{Math font "$mathfont$" was not found. Using LaTeX default}}
+$endif$
+
+$if(CJKmainfont)$
+\IfFontExistsTF{$CJKmainfont$}{\setCJKmainfont{$CJKmainfont$}}{\PackageWarning{chinese-pdf}{CJK main font "$CJKmainfont$" was not found. Using ctex default}}
+$endif$
+$if(CJKsansfont)$
+\IfFontExistsTF{$CJKsansfont$}{\setCJKsansfont{$CJKsansfont$}}{\PackageWarning{chinese-pdf}{CJK sans font "$CJKsansfont$" was not found. Using ctex default}}
+$endif$
+$if(CJKmonofont)$
+\IfFontExistsTF{$CJKmonofont$}{\setCJKmonofont{$CJKmonofont$}}{\PackageWarning{chinese-pdf}{CJK mono font "$CJKmonofont$" was not found. Using ctex default}}
+$endif$
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.25em, topsep=0.4em}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{./}{examples/}{tests/}{assets/}}
+\emergencystretch=3em
+\raggedbottom
+
+$if(linestretch)$
+\setstretch{$linestretch$}
+$else$
+\setstretch{1.15}
+$endif$
+
+\titleformat{\section}{\Large\bfseries\sffamily\color{TemplateBlue}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{TemplateText}}{\thesubsection}{0.75em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily\color{TemplateText}}{\thesubsubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{1.8em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.3em}{0.55em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.4em}
+
+$if(document-style)$
+$if(document-style)$
+\newcommand{\DocumentStyle}{$document-style$}
+$endif$
+$else$
+\newcommand{\DocumentStyle}{default}
+$endif$
+
+\ifdefstring{\DocumentStyle}{technical}{
+  \definecolor{TemplateBlue}{HTML}{0B5CAD}
+  \definecolor{TemplateAccent}{HTML}{D73502}
+  \titleformat{\section}{\Large\bfseries\sffamily\color{TemplateBlue}}{\thesection}{0.75em}{}
+}{}
+\ifdefstring{\DocumentStyle}{academic}{
+  \setlength{\parskip}{0.15em}
+  \setlength{\parindent}{2em}
+  \titleformat{\section}{\Large\bfseries\centering}{\thesection}{0.75em}{}
+}{}
+\ifdefstring{\DocumentStyle}{minimal}{
+  \setlength{\parskip}{0.25em}
+  \titleformat{\section}{\large\bfseries}{\thesection}{0.75em}{}
+}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{$if(header-left)$$header-left$$endif$}
+\fancyhead[C]{$if(header-center)$$header-center$$endif$}
+\fancyhead[R]{$if(header-right)$$header-right$$endif$}
+\fancyfoot[C]{$if(footer-center)$$footer-center$$else$\thepage$endif$}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\tcbuselibrary{breakable,skins}
+\newtcolorbox{notebox}[1][]{breakable,colback=TemplateGray,colframe=TemplateBorder,boxrule=0.5pt,arc=1.5mm,left=2mm,right=2mm,top=1mm,bottom=1mm,#1}
+
+$if(numbersections)$
+\setcounter{secnumdepth}{$if(secnumdepth)$$secnumdepth$$else$5$endif$}
+$else$
+\setcounter{secnumdepth}{-\maxdimen}
+$endif$
+
+$fonts.latex()$
+$font-settings.latex()$
+$common.latex()$
+
+$if(code-block-frame)$
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=$if(code-font-size)$$code-font-size$$else$\small$endif$,baselinestretch=1.05}
+$else$
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=$if(code-font-size)$$code-font-size$$else$\small$endif$,baselinestretch=1.05}
+$endif$
+
+$if(code-block-style)$
+\newcommand{\CodeBlockStyle}{$code-block-style$}
+$else$
+\newcommand{\CodeBlockStyle}{subtle}
+$endif$
+
+\makeatletter
+\@ifundefined{Shaded}{\newenvironment{Shaded}{}{}}{}
+\makeatother
+
+\ifdefstring{\CodeBlockStyle}{plain}{
+  \renewenvironment{Shaded}
+    {\par\smallskip\noindent\begin{tcolorbox}[enhanced,breakable,boxrule=0pt,frame hidden,colback=white,sharp corners,left=0mm,right=0mm,top=0.5mm,bottom=0.5mm,before skip=0.6em,after skip=0.8em]}
+    {\end{tcolorbox}\par}
+}{
+  \ifdefstring{\CodeBlockStyle}{boxed}{
+    \renewenvironment{Shaded}
+      {\par\smallskip\noindent\begin{tcolorbox}[enhanced,breakable,colback=CodeBackground,colframe=CodeBorder,boxrule=0.6pt,arc=$if(code-block-radius)$$code-block-radius$$else$1.5mm$endif$,left=2.5mm,right=2.5mm,top=1.8mm,bottom=1.8mm,before skip=0.8em,after skip=1em]}
+      {\end{tcolorbox}\par}
+  }{
+    \renewenvironment{Shaded}
+      {\par\smallskip\noindent\begin{tcolorbox}[enhanced,breakable,colback=CodeBackground,colframe=CodeBorder,boxrule=0.35pt,arc=$if(code-block-radius)$$code-block-radius$$else$1mm$endif$,left=2.2mm,right=2.2mm,top=1.4mm,bottom=1.4mm,before skip=0.7em,after skip=0.9em]}
+      {\end{tcolorbox}\par}
+  }
+}
+
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=$if(code-font-size)$$code-font-size$$else$\small$endif$,baselinestretch=1.05}
+\BeforeBeginEnvironment{verbatim}{\begin{Shaded}}
+\AfterEndEnvironment{verbatim}{\end{Shaded}}
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+$after-header-includes.latex()$
+$hypersetup.latex()$
+
+$if(title)$
+\title{$title$$if(thanks)$\thanks{$thanks$}$endif$}
+$endif$
+\author{$for(author)$$author$$sep$ \and $endfor$}
+\date{$date$}
+
+\pretitle{\begin{center}\sffamily\bfseries\Huge\color{TemplateBlue}}
+\posttitle{\par\end{center}\vspace{1em}}
+\preauthor{\begin{center}\large}
+\postauthor{\par\end{center}}
+\predate{\begin{center}\large}
+\postdate{\par\end{center}}
+
+\begin{document}
+$if(has-frontmatter)$
+\frontmatter
+$endif$
+
+$if(title)$
+$if(titlepage)$
+\begin{titlepage}
+\centering
+\vspace*{0.18\textheight}
+{\sffamily\bfseries\Huge\color{TemplateBlue} $title$ \par}
+$if(subtitle)$
+\vspace{1.2em}
+{\sffamily\Large $subtitle$ \par}
+$endif$
+\vspace{2em}
+{\large $for(author)$$author$$sep$ \quad $endfor$ \par}
+\vfill
+{\large $date$ \par}
+\end{titlepage}
+$else$
+\maketitle
+$endif$
+$if(abstract)$
+\begin{abstract}
+$abstract$
+\end{abstract}
+$endif$
+$endif$
+
+$for(include-before)$
+$include-before$
+
+$endfor$
+$if(toc)$
+$if(toc-title)$
+\renewcommand*\contentsname{$toc-title$}
+$endif$
+{
+\hypersetup{linkcolor=TemplateBlue}
+\setcounter{tocdepth}{$toc-depth$}
+\tableofcontents
+}
+\newpage
+$endif$
+$if(lof)$
+\listoffigures
+\newpage
+$endif$
+$if(lot)$
+\listoftables
+\newpage
+$endif$
+
+$if(has-frontmatter)$
+\mainmatter
+$endif$
+$body$
+
+$if(has-frontmatter)$
+\backmatter
+$endif$
+$if(nocite-ids)$
+\nocite{$for(nocite-ids)$$it$$sep$, $endfor$}
+$endif$
+$if(natbib)$
+$if(bibliography)$
+$if(biblio-title)$
+$if(has-chapters)$
+\renewcommand\bibname{$biblio-title$}
+$else$
+\renewcommand\refname{$biblio-title$}
+$endif$
+$endif$
+\bibliography{$for(bibliography)$$bibliography$$sep$,$endfor$}
+
+$endif$
+$endif$
+$if(biblatex)$
+\printbibliography$if(biblio-title)$[title=$biblio-title$]$endif$
+
+$endif$
+$for(include-after)$
+$include-after$
+
+$endfor$
+\end{document}

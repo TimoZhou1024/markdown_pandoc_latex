@@ -1,0 +1,20 @@
+defaults:
+  - defaults/default.yaml
+toc: true
+toc-depth: 3
+number-sections: true
+variables:
+  document-style: academic
+  titlepage: true
+  lof: true
+  lot: true
+  linestretch: 1.25
+  header-left: "\\nouppercase{\\leftmark}"
+  header-right: "\\thepage"
+  footer-center: ""
+  code-block-frame: true
+  code-block-style: subtle
+  code-block-background: F8F8F8
+  code-block-border: C8CDD2
+  code-block-radius: 0.8mm
+  code-font-size: "\\small"

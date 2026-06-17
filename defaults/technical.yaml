@@ -1,0 +1,19 @@
+defaults:
+  - defaults/default.yaml
+toc: true
+toc-depth: 3
+number-sections: true
+highlight-style: kate
+variables:
+  document-style: technical
+  titlepage: true
+  header-left: "\\nouppercase{\\leftmark}"
+  header-right: "\\thepage"
+  footer-center: ""
+  code-block-frame: true
+  code-block-style: boxed
+  code-block-background: F3F6FA
+  code-block-border: 8BB3D9
+  code-block-radius: 1.5mm
+  code-font-size: "\\small"
+  mermaid-theme: neutral

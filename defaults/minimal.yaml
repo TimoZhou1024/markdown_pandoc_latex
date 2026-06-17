@@ -1,0 +1,23 @@
+defaults:
+  - defaults/default.yaml
+toc: false
+number-sections: false
+highlight-style: pygments
+variables:
+  document-style: minimal
+  titlepage: false
+  geometry:
+    - top=24mm
+    - bottom=24mm
+    - left=26mm
+    - right=26mm
+  header-left: ""
+  header-center: ""
+  header-right: ""
+  footer-center: "\\thepage"
+  code-block-frame: false
+  code-block-style: plain
+  code-block-background: FFFFFF
+  code-block-border: FFFFFF
+  code-block-radius: 0mm
+  code-font-size: "\\small"

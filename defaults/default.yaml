@@ -1,0 +1,48 @@
+from: markdown+tex_math_dollars+fenced_divs+bracketed_spans+pipe_tables+grid_tables+table_captions+footnotes+definition_lists+fenced_code_attributes+implicit_figures+link_attributes+yaml_metadata_block+raw_tex
+to: pdf
+pdf-engine: xelatex
+template: templates/chinese-pdf.latex
+standalone: true
+toc: true
+toc-depth: 3
+number-sections: false
+highlight-style: tango
+resource-path:
+  - .
+  - examples
+  - tests
+  - assets
+filters:
+  - type: lua
+    path: filters/unicode-math-text.lua
+  - type: lua
+    path: filters/mermaid.lua
+variables:
+  documentclass: ctexart
+  papersize: a4
+  fontsize: 11pt
+  geometry:
+    - top=25mm
+    - bottom=25mm
+    - left=28mm
+    - right=28mm
+  colorlinks: true
+  linkcolor: TemplateBlue
+  urlcolor: TemplateBlue
+  citecolor: TemplateBlue
+  document-style: default
+  titlepage: false
+  header-left: ""
+  header-center: ""
+  header-right: "\\leftmark"
+  footer-center: "\\thepage"
+  code-block-frame: true
+  code-block-style: subtle
+  code-block-background: F6F8FA
+  code-block-border: D0D7DE
+  code-block-radius: 1mm
+  code-font-size: "\\small"
+  mermaid-format: pdf
+  mermaid-theme: default
+  mermaid-background: transparent
+  mermaid-scale: 1
