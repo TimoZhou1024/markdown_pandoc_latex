@@ -36,7 +36,13 @@ POSIX shell:
 Raw Pandoc:
 
 ```sh
-pandoc --defaults defaults/technical.yaml examples/demo.md -o output/demo.pdf
+pandoc examples/demo.md \
+  --template templates/chinese-pdf.latex \
+  --lua-filter filters/code-paths.lua \
+  --lua-filter filters/unicode-math-text.lua \
+  --lua-filter filters/mermaid.lua \
+  --defaults defaults/technical.yaml \
+  -o output/demo.pdf
 ```
 
 ## Styles
@@ -55,7 +61,7 @@ For user-level Pandoc installation, copy templates into Pandoc's user data direc
 - Windows: `%APPDATA%\pandoc\templates`
 - macOS/Linux: run `pandoc --version` and check the printed user data directory, then place templates under its `templates/` subdirectory
 
-Filters and defaults are best kept with this project and referenced by explicit paths. The defaults in this repository use relative paths, so run commands from the repository root unless you adjust the paths.
+Filters and defaults are best kept with this project and referenced by explicit paths. For documents outside the repository, prefer the supplied build scripts, which resolve the template, filters, and resource paths automatically.
 
 ## Mermaid
 

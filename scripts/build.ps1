@@ -19,6 +19,8 @@ if ([IO.Path]::IsPathRooted($InputFile)) {
     $InputPath = Resolve-Path -Path (Join-Path $Root $InputFile)
 }
 
+$InputDir = Split-Path -Parent $InputPath
+
 if (-not $OutputFile) {
     $name = [IO.Path]::GetFileNameWithoutExtension($InputPath)
     $OutputFile = Join-Path $Root "output\$name-$Style.pdf"
@@ -39,9 +41,31 @@ if (-not (Get-Command 'mmdc' -ErrorAction SilentlyContinue)) {
     throw "mmdc was not found on PATH. Install Mermaid CLI with: npm install -g @mermaid-js/mermaid-cli"
 }
 
-Push-Location $Root
+Push-Location $InputDir
 try {
-    pandoc --defaults "defaults/$Style.yaml" "$InputPath" -o "$OutputFile"
+    $defaultsPath = Join-Path $Root "defaults/$Style.yaml"
+    $templatePath = Join-Path $Root "templates/chinese-pdf.latex"
+    $codePathsFilter = Join-Path $Root "filters/code-paths.lua"
+    $unicodeMathFilter = Join-Path $Root "filters/unicode-math-text.lua"
+    $mermaidFilter = Join-Path $Root "filters/mermaid.lua"
+    $resourcePath = @(
+        '.'
+        $InputDir
+        $Root
+        (Join-Path $Root 'examples')
+        (Join-Path $Root 'tests')
+        (Join-Path $Root 'assets')
+    ) -join ';'
+
+    pandoc `
+      --defaults $defaultsPath `
+      --template $templatePath `
+      --lua-filter $codePathsFilter `
+      --lua-filter $unicodeMathFilter `
+      --lua-filter $mermaidFilter `
+      --resource-path $resourcePath `
+      "$InputPath" `
+      -o "$OutputFile"
     if ($LASTEXITCODE -ne 0) {
         throw "pandoc failed with exit code $LASTEXITCODE"
     }

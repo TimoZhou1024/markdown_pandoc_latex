@@ -42,6 +42,7 @@ $endif$
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{grffile}
+\usepackage[export]{adjustbox}
 \usepackage{longtable,booktabs,array,multirow}
 \usepackage{caption}
 \usepackage{subcaption}
@@ -84,6 +85,7 @@ $endif$
 \setlist{itemsep=0.25em, topsep=0.4em}
 \captionsetup{font=small,labelfont=bf}
 \graphicspath{{./}{examples/}{tests/}{assets/}}
+\setkeys{Gin}{width=\linewidth,height=0.82\textheight,keepaspectratio}
 \emergencystretch=3em
 \raggedbottom
 
@@ -180,6 +182,7 @@ $endif$
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=$if(code-font-size)$$code-font-size$$else$\small$endif$,baselinestretch=1.05}
 \BeforeBeginEnvironment{verbatim}{\begin{Shaded}}
 \AfterEndEnvironment{verbatim}{\end{Shaded}}
+
 
 $for(header-includes)$
 $header-includes$
