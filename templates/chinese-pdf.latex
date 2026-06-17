@@ -110,6 +110,12 @@ $else$
 \newcommand{\DocumentStyle}{default}
 $endif$
 
+$if(template-language)$
+\newcommand{\TemplateLanguage}{$template-language$}
+$else$
+\newcommand{\TemplateLanguage}{zh}
+$endif$
+
 \ifdefstring{\DocumentStyle}{technical}{
   \definecolor{TemplateBlue}{HTML}{0B5CAD}
   \definecolor{TemplateAccent}{HTML}{D73502}
@@ -124,6 +130,28 @@ $endif$
   \setlength{\parskip}{0.25em}
   \titleformat{\section}{\large\bfseries}{\thesection}{0.75em}{}
 }{}
+
+\newcommand{\TemplateBibliographyTitle}{}
+\newcommand{\SetTemplateLanguageLabels}{%
+  \ifdefstring{\TemplateLanguage}{en}{%
+    \renewcommand{\contentsname}{Contents}%
+    \renewcommand{\listfigurename}{List of Figures}%
+    \renewcommand{\listtablename}{List of Tables}%
+    \renewcommand{\figurename}{Figure}%
+    \renewcommand{\tablename}{Table}%
+    \renewcommand{\abstractname}{Abstract}%
+    \renewcommand{\TemplateBibliographyTitle}{References}%
+  }{%
+    \renewcommand{\contentsname}{目录}%
+    \renewcommand{\listfigurename}{插图}%
+    \renewcommand{\listtablename}{表格}%
+    \renewcommand{\figurename}{图}%
+    \renewcommand{\tablename}{表}%
+    \renewcommand{\abstractname}{摘要}%
+    \renewcommand{\TemplateBibliographyTitle}{参考文献}%
+  }%
+}
+\AtBeginDocument{\SetTemplateLanguageLabels}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -238,6 +266,7 @@ $include-before$
 
 $endfor$
 $if(toc)$
+\SetTemplateLanguageLabels
 $if(toc-title)$
 \renewcommand*\contentsname{$toc-title$}
 $endif$
@@ -249,10 +278,12 @@ $endif$
 \newpage
 $endif$
 $if(lof)$
+\SetTemplateLanguageLabels
 \listoffigures
 \newpage
 $endif$
 $if(lot)$
+\SetTemplateLanguageLabels
 \listoftables
 \newpage
 $endif$
@@ -270,11 +301,18 @@ $if(nocite-ids)$
 $endif$
 $if(natbib)$
 $if(bibliography)$
+\SetTemplateLanguageLabels
 $if(biblio-title)$
 $if(has-chapters)$
 \renewcommand\bibname{$biblio-title$}
 $else$
 \renewcommand\refname{$biblio-title$}
+$endif$
+$else$
+$if(has-chapters)$
+\renewcommand\bibname{\TemplateBibliographyTitle}
+$else$
+\renewcommand\refname{\TemplateBibliographyTitle}
 $endif$
 $endif$
 \bibliography{$for(bibliography)$$bibliography$$sep$,$endfor$}
@@ -282,7 +320,7 @@ $endif$
 $endif$
 $endif$
 $if(biblatex)$
-\printbibliography$if(biblio-title)$[title=$biblio-title$]$endif$
+\printbibliography$if(biblio-title)$[title=$biblio-title$]$else$[title=\TemplateBibliographyTitle]$endif$
 
 $endif$
 $for(include-after)$

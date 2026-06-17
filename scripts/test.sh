@@ -20,12 +20,29 @@ for test_file in \
   tests/codeblocks.md \
   tests/mermaid.md \
   tests/styles.md \
-  tests/full.md
+  tests/full.md \
+  tests/localization.md
 do
   base=$(basename "$test_file" .md)
   for style in default academic technical minimal
   do
-    "$ROOT/scripts/build.sh" "$test_file" "$style" "$OUT_DIR/$base-$style.pdf"
+    if [ "$base" = "localization" ]; then
+      for language in zh en
+      do
+        pandoc \
+          --defaults "$ROOT/defaults/$style.yaml" \
+          --template "$ROOT/templates/chinese-pdf.latex" \
+          --lua-filter "$ROOT/filters/code-paths.lua" \
+          --lua-filter "$ROOT/filters/unicode-math-text.lua" \
+          --lua-filter "$ROOT/filters/mermaid.lua" \
+          -V "template-language=$language" \
+          --resource-path ".:$ROOT/tests:$ROOT:$ROOT/examples:$ROOT/assets" \
+          "$ROOT/$test_file" \
+          -o "$OUT_DIR/$base-$style-$language.pdf"
+      done
+    else
+      "$ROOT/scripts/build.sh" "$test_file" "$style" "$OUT_DIR/$base-$style.pdf"
+    fi
   done
 done
 

@@ -37,6 +37,23 @@ esac
 
 mkdir -p "$(dirname "$OUTPUT")"
 
+if [ -f "$INPUT" ]; then
+  INPUT_PATH=$(CDPATH= cd -- "$(dirname -- "$INPUT")" && pwd)/$(basename -- "$INPUT")
+else
+  INPUT_PATH=$INPUT
+fi
+
+INPUT_DIR=$(dirname "$INPUT_PATH")
+RESOURCE_PATH=".:$INPUT_DIR:$ROOT:$ROOT/examples:$ROOT/tests:$ROOT/assets"
+
 cd "$ROOT"
-pandoc --defaults "defaults/$STYLE.yaml" "$INPUT" -o "$OUTPUT"
+pandoc \
+  --defaults "$ROOT/defaults/$STYLE.yaml" \
+  --template "$ROOT/templates/chinese-pdf.latex" \
+  --lua-filter "$ROOT/filters/code-paths.lua" \
+  --lua-filter "$ROOT/filters/unicode-math-text.lua" \
+  --lua-filter "$ROOT/filters/mermaid.lua" \
+  --resource-path "$RESOURCE_PATH" \
+  "$INPUT_PATH" \
+  -o "$OUTPUT"
 echo "Wrote $OUTPUT"

@@ -41,13 +41,13 @@ if (-not (Get-Command 'mmdc' -ErrorAction SilentlyContinue)) {
     throw "mmdc was not found on PATH. Install Mermaid CLI with: npm install -g @mermaid-js/mermaid-cli"
 }
 
-Push-Location $InputDir
+Push-Location $Root
 try {
-    $defaultsPath = Join-Path $Root "defaults/$Style.yaml"
-    $templatePath = Join-Path $Root "templates/chinese-pdf.latex"
-    $codePathsFilter = Join-Path $Root "filters/code-paths.lua"
-    $unicodeMathFilter = Join-Path $Root "filters/unicode-math-text.lua"
-    $mermaidFilter = Join-Path $Root "filters/mermaid.lua"
+    $defaultsPath = (Resolve-Path (Join-Path $Root "defaults/$Style.yaml")).Path
+    $templatePath = (Resolve-Path (Join-Path $Root "templates/chinese-pdf.latex")).Path
+    $codePathsFilter = (Resolve-Path (Join-Path $Root "filters/code-paths.lua")).Path
+    $unicodeMathFilter = (Resolve-Path (Join-Path $Root "filters/unicode-math-text.lua")).Path
+    $mermaidFilter = (Resolve-Path (Join-Path $Root "filters/mermaid.lua")).Path
     $resourcePath = @(
         '.'
         $InputDir

@@ -52,6 +52,41 @@ pandoc examples/demo.md \
 - `technical`: modern technical document style inspired by projects such as Eisvogel
 - `minimal`: clean low-decoration Chinese layout
 
+## Template Language
+
+Use `template-language` to switch built-in template labels independently from the visual style:
+
+```yaml
+template-language: zh   # or en
+```
+
+- `zh` keeps the current Chinese labels such as `目录`, `图`, `表`, `插图`, `表格`, and `摘要`
+- `en` switches those labels to `Contents`, `Figure`, `Table`, `List of Figures`, `List of Tables`, and `Abstract`
+
+This is a label-only localization switch. It does not change the current XeLaTeX + `ctexart` baseline, so mixed Chinese and English content continues to compile under the same template.
+
+Example in Markdown front matter:
+
+```yaml
+---
+title: "Bilingual Report"
+template-language: en
+---
+```
+
+Example in a defaults file:
+
+```yaml
+variables:
+  document-style: academic
+  template-language: en
+```
+
+Existing explicit Pandoc metadata still overrides the automatic language labels:
+
+- `toc-title` overrides the localized table-of-contents title
+- `biblio-title` overrides the localized bibliography title
+
 ## File Placement
 
 For development and tests, keep all files in this repository and call Pandoc through the supplied scripts or `--defaults` files.
@@ -62,6 +97,10 @@ For user-level Pandoc installation, copy templates into Pandoc's user data direc
 - macOS/Linux: run `pandoc --version` and check the printed user data directory, then place templates under its `templates/` subdirectory
 
 Filters and defaults are best kept with this project and referenced by explicit paths. For documents outside the repository, prefer the supplied build scripts, which resolve the template, filters, and resource paths automatically.
+
+The language switch is template metadata, not an installation detail. It works the same whether you use the template from this repository or copy it into Pandoc's user data directory.
+
+The build scripts also normalize paths so documents can live outside the repository while still resolving shared assets and defaults correctly.
 
 ## Mermaid
 
