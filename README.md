@@ -41,6 +41,7 @@ pandoc examples/demo.md \
   --lua-filter filters/code-paths.lua \
   --lua-filter filters/unicode-math-text.lua \
   --lua-filter filters/mermaid.lua \
+  --citeproc \
   --defaults defaults/technical.yaml \
   -o output/demo.pdf
 ```

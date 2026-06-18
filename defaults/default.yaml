@@ -2,6 +2,7 @@ from: markdown+tex_math_dollars+fenced_divs+bracketed_spans+pipe_tables+grid_tab
 to: pdf
 pdf-engine: xelatex
 standalone: true
+citeproc: true
 toc: true
 toc-depth: 3
 number-sections: false
